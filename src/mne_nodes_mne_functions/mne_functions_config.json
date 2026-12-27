@@ -8990,7 +8990,8 @@
    "subjects_dir",
    "flash5",
    "verbose"
-  ]
+  ],
+  "uses_freesurfer": true
  },
  "convert_forward_solution": {
   "inputs": {
@@ -9684,7 +9685,11 @@
    "flash5_img",
    "register",
    "verbose"
-  ]
+  ],
+  "uses_freesurfer": true,
+  "outputs": {
+   "subject": {}
+  }
  },
  "make_forward_dipole": {
   "inputs": {
@@ -9938,7 +9943,11 @@
    "threshold",
    "mri",
    "verbose"
-  ]
+  ],
+  "uses_freesurfer": true,
+  "outputs": {
+   "subject": {}
+  }
  },
  "make_sphere_model": {
   "inputs": {
@@ -10120,6 +10129,17 @@
    "T1",
    "brainmask",
    "verbose"
+  ],
+  "uses_freesurfer": true,
+  "outputs": {
+   "subject": {}
+  },
+  "subject_files": [
+   "bem/watershed/{subject}_brain_surface",
+   "bem/watershed/{subject}_inner_skull_surface",
+   "bem/watershed/{subject}_outer_skull_surface",
+   "bem/watershed/{subject}_outer_skin_surface",
+   "bem/{subject}-head.fif"
   ]
  },
  "morph_source_spaces": {
@@ -31903,7 +31923,8 @@
    "update",
    "subjects_dir",
    "verbose"
-  ]
+  ],
+  "uses_freesurfer": true
  },
  "estimate_head_mri_t": {
   "inputs": {
