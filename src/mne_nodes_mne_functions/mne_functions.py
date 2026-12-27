@@ -19,7 +19,7 @@ the nodes that pass its audit (see AUDIT.md).
 
 # mne-nodes-category: datasets
 # mne-nodes: mne.datasets.eyelink:data_path
-# mne-nodes: mne.datasets:default_path
+# mne-nodes: mne.datasets:default_path -> path
 # mne-nodes: mne.datasets:fetch_aparc_sub_parcellation
 # mne-nodes: mne.datasets.sleep_physionet.temazepam:fetch_data
 # mne-nodes: mne.datasets:fetch_dataset
