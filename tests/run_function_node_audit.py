@@ -253,8 +253,7 @@ class NodeAuditor:
                     continue
                 try:
                     value = self.value(
-                        [port, *port_meta["accepted_ports"], *_types(port_meta)],
-                        depth,
+                        [port, *port_meta["accepted_ports"], *_types(port_meta)], depth
                     )
                     kwargs[port] = as_list(value) if port_meta.get("list") else value
                 except MissingInput:
