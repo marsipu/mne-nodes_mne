@@ -2,18 +2,18 @@
 
 Generated on 2026-12-11 with mne 1.13.2 by `tests/run_function_node_audit.py`.
 
-Every node is rendered in a node viewer and executed with its default parameters and inputs from the tiny_bids dataset of mne-nodes and its test derivatives (see `tests/audit_data.py`), with a timeout of 120 s. Only the 1213 nodes that pass, and those that need external software and were tested manually, are in the configuration; the others are listed below until they are fixed.
+Every node is rendered in a node viewer and executed with its default parameters and inputs from the tiny_bids dataset of mne-nodes and its test derivatives (see `tests/audit_data.py`), with a timeout of 120 s. Only the 1090 nodes that pass, and those that need external software and were tested manually, are in the configuration; the others are listed below until they are fixed.
 
 ## Summary
 
 | Result | Nodes |
 | --- | ---: |
-| Audited | 1277 |
-| Kept in the configuration | 1218 |
+| Audited | 1153 |
+| Kept in the configuration | 1095 |
 | Failed to render | 0 |
-| Executed without errors | 1213 |
+| Executed without errors | 1090 |
 | Kept, needs external software and was tested manually | 5 |
-| Failed | 43 |
+| Failed | 42 |
 | Not executed, test data could not be computed | 6 |
 | Not executed | 9 |
 | Timed out | 1 |
@@ -74,7 +74,6 @@ Every node is rendered in a node viewer and executed with its default parameters
 | `extract_chpi_locs_kit` | TypeError: raw must be an instance of RawKIT, got <class 'mne.io.fiff.raw.Raw'> instead. (check.py:703 _validate_type <- chpi.py:277 extract_chpi_locs_kit <- <decorator-gen-542>:12 extract_chpi_locs_kit) |
 | `f_oneway` | TypeError: reduce() of empty iterable with no initial value (parametric.py:172 f_oneway <- run_function_node_audit.py:273 run <- run_function_node_audit.py:202 audit) |
 | `ica_find_ecg_events` | OutputMismatch: Expected 3 values for ['ecg_events', 'ch_ECG', 'average_pulse'], got ndarray (run_function_node_audit.py:277 run <- run_function_node_audit.py:202 audit) |
-| `plot_epochs_psd_topomap` | TypeError: Got unexpected keyword argument names for PSD method "multitaper". (check.py:1354 _check_method_kwargs <- spectrum.py:323 __init__ <- spectrum.py:1468 __init__) |
 
 ## Not executed, test data could not be computed
 
@@ -106,6 +105,12 @@ Every node is rendered in a node viewer and executed with its default parameters
 | Node | Reason |
 | --- | --- |
 | `compute_fine_calibration` | No result after 120 s. Magnetometer normal adjustment (in order) ... Fit mismatch 20.95→13.58% Data segment unusable (max angle 18.16 >= 5.0°, 101 residuals > 5.0% (max: 63.57% @ MEG 2421)) Processing interval 2.000 - 3.000 s Magnetometer normal adjustment (worst first) ... Magnetometer normal adjustment (in order) ... Fit mismatch 23.20→14.18% Data segment unusable (max angle 19.27 >= 5.0°, 10... |
+
+## Covered by the plot node
+
+The `plot` node of mne-nodes shows the same plots, so these are no nodes of their own.
+
+`AverageTFR.plot`, `AverageTFR.plot_joint`, `AverageTFR.plot_topo`, `AverageTFR.plot_topomap`, `AverageTFRArray.plot`, `AverageTFRArray.plot_joint`, `AverageTFRArray.plot_topo`, `AverageTFRArray.plot_topomap`, `BaseTFR.plot`, `BaseTFR.plot_joint`, `BaseTFR.plot_topo`, `BaseTFR.plot_topomap`, `CSP.plot_filters`, `CSP.plot_patterns`, `Calibration.plot`, `Covariance.plot`, `Covariance.plot_topomap`, `CrossSpectralDensity.plot`, `DigMontage.plot`, `Dipole.plot_amplitudes`, `DipoleFixed.plot`, `EOGRegression.plot`, `Epochs.plot`, `Epochs.plot_drop_log`, `Epochs.plot_image`, `Epochs.plot_projs_topomap`, `Epochs.plot_psd`, `Epochs.plot_psd_topo`, `Epochs.plot_psd_topomap`, `Epochs.plot_sensors`, `Epochs.plot_topo_image`, `EpochsSpectrum.plot`, `EpochsSpectrum.plot_topo`, `EpochsSpectrum.plot_topomap`, `EpochsSpectrumArray.plot`, `EpochsSpectrumArray.plot_topo`, `EpochsSpectrumArray.plot_topomap`, `EpochsTFR.plot`, `EpochsTFR.plot_joint`, `EpochsTFR.plot_topo`, `EpochsTFR.plot_topomap`, `EpochsTFRArray.plot`, `EpochsTFRArray.plot_joint`, `EpochsTFRArray.plot_topo`, `EpochsTFRArray.plot_topomap`, `Evoked.plot`, `Evoked.plot_image`, `Evoked.plot_joint`, `Evoked.plot_projs_topomap`, `Evoked.plot_psd`, `Evoked.plot_psd_topo`, `Evoked.plot_psd_topomap`, `Evoked.plot_sensors`, `Evoked.plot_topo`, `Evoked.plot_topomap`, `Evoked.plot_white`, `ICA.plot_components`, `ICA.plot_overlay`, `ICA.plot_properties`, `ICA.plot_scores`, `ICA.plot_sources`, `Info.plot_sensors`, `Layout.plot`, `Projection.plot_topomap`, `Raw.plot`, `Raw.plot_projs_topomap`, `Raw.plot_psd`, `Raw.plot_psd_topo`, `Raw.plot_psd_topomap`, `Raw.plot_sensors`, `RawTFR.plot`, `RawTFR.plot_joint`, `RawTFR.plot_topo`, `RawTFR.plot_topomap`, `RawTFRArray.plot`, `RawTFRArray.plot_joint`, `RawTFRArray.plot_topo`, `RawTFRArray.plot_topomap`, `SPoC.plot_filters`, `SPoC.plot_patterns`, `SpatialFilter.plot_filters`, `SpatialFilter.plot_patterns`, `SpatialFilter.plot_scree`, `Spectrum.plot`, `Spectrum.plot_topo`, `Spectrum.plot_topomap`, `SpectrumArray.plot`, `SpectrumArray.plot_topo`, `SpectrumArray.plot_topomap`, `plot_bem`, `plot_bridged_electrodes`, `plot_ch_adjacency`, `plot_chpi_snr`, `plot_compare_evokeds`, `plot_cov`, `plot_csd`, `plot_drop_log`, `plot_epochs`, `plot_epochs_image`, `plot_epochs_psd_topomap`, `plot_events`, `plot_evoked`, `plot_evoked_image`, `plot_evoked_joint`, `plot_evoked_topomap`, `plot_evoked_white`, `plot_filter`, `plot_gaze`, `plot_head_positions`, `plot_ica_components`, `plot_ica_overlay`, `plot_ica_properties`, `plot_ica_scores`, `plot_ica_sources`, `plot_layout`, `plot_montage`, `plot_projs_joint`, `plot_projs_topomap`, `plot_raw`, `plot_regression_weights`, `plot_snr_estimate`, `plot_sparse_source_estimates`, `plot_tfr_topomap`, `plot_topo_image_epochs`
 
 ## Selected but not generated
 

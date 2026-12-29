@@ -10,6 +10,10 @@ class. The configuration is generated from the latest stable release of
 which keeps only the nodes that work. To add or remove nodes, edit these lines
 and run the audit.
 
+Plot functions which the `plot` node of mne-nodes covers completely are left out, see
+[AUDIT.md](AUDIT.md). Keep their placeholders, as mne-nodes generates the views of the
+`plot` node from them.
+
 > **Caution:** This is mainly used to expand capabilities of [mne-nodes](https://github.com/marsipu/mne-nodes). Nodes that fail the [audit](#audit) are left out until they are fixed, see [AUDIT.md](AUDIT.md). The configuration is generated automatically from [mne-python](https://github.com/mne-tools/mne-python) and may change when the upstream package is updated.
 
 ## Install and load

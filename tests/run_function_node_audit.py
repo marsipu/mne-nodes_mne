@@ -10,7 +10,8 @@ nodes, e.g. a fitted CSP for ``CSP.transform`` by ``CSP.fit``. Worker processes
 run the nodes; a crashed or hanging worker is restarted with the next node.
 
 Only nodes that render and execute without errors are kept in the
-configuration. The results are written to ``AUDIT.md``::
+configuration, without those the plot node of mne-nodes covers. The results are
+written to ``AUDIT.md``::
 
     python tests/run_function_node_audit.py
 
@@ -665,6 +666,16 @@ def _render_markdown(
 def _render_generation(generation: dict) -> list[str]:
     """Return the report of the configuration generation as markdown lines."""
     lines = []
+    if generation["covered"]:
+        lines += [
+            "",
+            "## Covered by the plot node",
+            "",
+            "The `plot` node of mne-nodes shows the same plots, so these are no nodes "
+            "of their own.",
+            "",
+            ", ".join(f"`{name}`" for name in generation["covered"]),
+        ]
     if generation["skipped"]:
         lines += [
             "",
@@ -752,9 +763,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     from mne_nodes.backend.function_meta import compact_plugin_config
     from mne_nodes.backend.io import TypedJSONEncoder
     from mne_nodes.backend.mne_config import generate
+    from mne_nodes.backend.plot_views import is_view
 
     config, _, generation = generate(SCRIPT_PATH)
-    config = compact_plugin_config(config)
+    # The plot node of mne-nodes replaces these nodes
+    covered = sorted(name for name, meta in config.items() if is_view(name, meta))
+    config = {name: meta for name, meta in config.items() if name not in covered}
+    generation["covered"] = covered
+    config = compact_plugin_config(config, versioned=False)
     # Workers load the plugin with the complete configuration
     plugin_dir = Path(tempfile.mkdtemp(prefix="mne-functions-audit-plugin-"))
     shutil.copy(SCRIPT_PATH, plugin_dir / SCRIPT_PATH.name)
