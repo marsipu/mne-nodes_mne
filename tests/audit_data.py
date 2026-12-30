@@ -1010,7 +1010,7 @@ NODE_VALUES: dict[str, Any] = {
         "overwrite": True,
         "evoked": lambda pool, inst: [pool.get("evoked_egi")],
     },
-    "export_raw": {"fname": "audit-raw.edf", "raw": _pool("raw_eeg")},
+    "export_raw": {"fname": "audit-function-raw.edf", "raw": _pool("raw_eeg")},
     "export_epochs": {"fname": "audit-function-epo.set"},
     "Evoked.get_peak": {"ch_type": "mag"},
     "Evoked.plot_field": {"surf_maps": _pool("surf_maps")},
@@ -1124,6 +1124,7 @@ NODE_VALUES: dict[str, Any] = {
         "callback": _value(lambda event: None),
     },
     "unsubscribe": {"fig": _figure, "event_names": "time_change"},
+    "link": {"figs": lambda pool, inst: [_figure(pool, inst), _figure(pool, inst)]},
     # Events and annotations
     "annotate_amplitude": {"raw": _pool("raw_eeg"), "peak": {"eeg": 500e-6}},
     "annotate_muscle_zscore": {"filter_freq": (30.0, 70.0), "ch_type": "mag"},
