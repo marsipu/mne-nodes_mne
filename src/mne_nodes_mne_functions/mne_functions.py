@@ -20,7 +20,7 @@ node of mne-nodes are left out, but it needs their placeholders for its views.
 
 # mne-nodes-category: datasets
 # mne-nodes: mne.datasets.eyelink:data_path
-# mne-nodes: mne.datasets:default_path
+# mne-nodes: mne.datasets:default_path -> path
 # mne-nodes: mne.datasets:fetch_aparc_sub_parcellation
 # mne-nodes: mne.datasets.sleep_physionet.temazepam:fetch_data
 # mne-nodes: mne.datasets:fetch_dataset
@@ -186,13 +186,17 @@ node of mne-nodes are left out, but it needs their placeholders for its views.
 # mne-nodes: mne.beamformer:trap_music
 
 # mne-nodes-category: most_used_classes
+# mne-nodes: mne:create_info
 # mne-nodes: mne:Epochs
 # mne-nodes: mne:Epochs.*
+# mne-nodes: mne:EpochsArray -> epochs
 # mne-nodes: mne:Evoked
 # mne-nodes: mne:Evoked.*
+# mne-nodes: mne:EvokedArray -> evoked
 # mne-nodes: mne:Info.*
 # mne-nodes: mne.io:Raw
 # mne-nodes: mne.io:Raw.*
+# mne-nodes: mne.io:RawArray -> raw
 
 # mne-nodes-category: mri
 # mne-nodes: mne.transforms:apply_volume_registration
@@ -281,7 +285,7 @@ node of mne-nodes are left out, but it needs their placeholders for its views.
 # mne-nodes: mne.chpi:head_pos_to_trans_rot_t
 # mne-nodes: mne.preprocessing:ICA
 # mne-nodes: mne.preprocessing:ICA.*
-# mne-nodes: mne.preprocessing:ica_find_ecg_events
+# mne-nodes: mne.preprocessing:ica_find_ecg_events -> ecg_events
 # mne-nodes: mne.preprocessing:ica_find_eog_events
 # mne-nodes: mne.preprocessing:infomax
 # mne-nodes: mne.preprocessing.eyetracking:interpolate_blinks
