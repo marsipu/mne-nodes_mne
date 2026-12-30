@@ -59,8 +59,22 @@ to `tests/audit_selection.md`, without changing the configuration:
 python tests/run_function_node_audit.py --functions Raw.filter apply_inverse
 ```
 
-The workflow `update_mne_functions.yml` runs the audit every month when a new
-stable mne release is out, and opens a pull request if the configuration
+## Usage
+
+mne-nodes suggests the nodes which many tutorials and examples of MNE-Python use, and
+offers rarely used ones only on request. `tests/count_usage.py` counts the scripts using
+each node and stores the number as `usage` in the configuration. The audit writes the
+configuration without it, so run this afterwards with a checkout of mne-python of the
+same version:
+
+```shell
+python tests/count_usage.py ../mne-python
+```
+
+## Updates
+
+The workflow `update_mne_functions.yml` runs the audit and counts the usage every month
+when a new stable mne release is out, and opens a pull request if the configuration
 changed.
 
 ## Package structure and publishing

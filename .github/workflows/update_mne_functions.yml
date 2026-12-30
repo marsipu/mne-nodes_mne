@@ -67,6 +67,12 @@ jobs:
         if: steps.release.outputs.version
         # Only nodes that pass the audit are kept, see AUDIT.md
         run: python tests/run_function_node_audit.py --tiny-bids mne-nodes/tests/tiny_bids
+      - name: Count the uses of the nodes in the documentation of mne
+        if: steps.release.outputs.version
+        run: |
+          git clone --depth 1 --branch "v${{ steps.release.outputs.version }}" \
+            https://github.com/mne-tools/mne-python.git "$RUNNER_TEMP/mne-python"
+          python tests/count_usage.py "$RUNNER_TEMP/mne-python"
       - name: Compare with the current configuration
         id: compare
         if: steps.release.outputs.version
