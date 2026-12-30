@@ -1494,7 +1494,11 @@
    }
   },
   "outputs": {
-   "path": {}
+   "path": {
+    "types": [
+     "path"
+    ]
+   }
   },
   "category": "datasets",
   "module_name": "mne.datasets",
@@ -2031,6 +2035,12 @@
      "y",
      "array"
     ]
+   }
+  },
+  "parameters": {
+   "fit_params": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -2884,10 +2894,47 @@
   "api_optional_arguments": [],
   "api_placeholder": "mne.decoding:FilterEstimator.*"
  },
+ "FilterEstimator.transform": {
+  "inputs": {
+   "filterestimator": {
+    "types": [
+     "filterestimator"
+    ]
+   },
+   "epochs_data": {
+    "types": [
+     "array"
+    ]
+   }
+  },
+  "outputs": {
+   "X": {
+    "accepted_ports": [
+     "X",
+     "x",
+     "array",
+     "shape (n_epochs, n_channels, n_times)"
+    ],
+    "types": [
+     "x",
+     "array"
+    ]
+   }
+  },
+  "category": "decoding",
+  "sub_category": "filterestimator",
+  "module_name": "mne.decoding",
+  "class_name": "FilterEstimator",
+  "api_reference": "mne.decoding:FilterEstimator.transform",
+  "api_optional_arguments": [],
+  "api_placeholder": "mne.decoding:FilterEstimator.*"
+ },
  "GeneralizingEstimator": {
   "inputs": {
    "base_estimator": {
-    "accepted_ports": []
+    "types": [
+     "any"
+    ]
    }
   },
   "parameters": {
@@ -3144,6 +3191,12 @@
     ]
    }
   },
+  "parameters": {
+   "fit_params": {
+    "gui": "DictGui",
+    "default": {}
+   }
+  },
   "outputs": {
    "generalizingestimator": {
     "accepted_ports": [
@@ -3183,6 +3236,12 @@
     ]
    }
   },
+  "parameters": {
+   "fit_params": {
+    "gui": "DictGui",
+    "default": {}
+   }
+  },
   "outputs": {
    "y_pred": {
     "accepted_ports": [
@@ -3208,7 +3267,9 @@
  "get_coef": {
   "inputs": {
    "estimator": {
-    "accepted_ports": []
+    "types": [
+     "any"
+    ]
    }
   },
   "parameters": {
@@ -3343,8 +3404,10 @@
  "LinearModel": {
   "inputs": {
    "model": {
-    "accepted_ports": [],
-    "optional": true
+    "optional": true,
+    "types": [
+     "any"
+    ]
    }
   },
   "outputs": {
@@ -3378,6 +3441,12 @@
     "types": [
      "array"
     ]
+   }
+  },
+  "parameters": {
+   "fit_params": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -3497,6 +3566,41 @@
   "api_optional_arguments": [
    "y"
   ],
+  "api_placeholder": "mne.decoding:PSDEstimator.*"
+ },
+ "PSDEstimator.transform": {
+  "inputs": {
+   "psdestimator": {
+    "types": [
+     "psdestimator"
+    ]
+   },
+   "epochs_data": {
+    "types": [
+     "array"
+    ]
+   }
+  },
+  "outputs": {
+   "psd": {
+    "accepted_ports": [
+     "psd",
+     "array",
+     "shape (n_signals, n_freqs)",
+     "(n_freqs,)"
+    ],
+    "types": [
+     "psd",
+     "array"
+    ]
+   }
+  },
+  "category": "decoding",
+  "sub_category": "psdestimator",
+  "module_name": "mne.decoding",
+  "class_name": "PSDEstimator",
+  "api_reference": "mne.decoding:PSDEstimator.transform",
+  "api_optional_arguments": [],
   "api_placeholder": "mne.decoding:PSDEstimator.*"
  },
  "ReceptiveField": {
@@ -3788,6 +3892,85 @@
   ],
   "api_placeholder": "mne.decoding:Scaler.*"
  },
+ "Scaler.transform": {
+  "inputs": {
+   "scaler": {
+    "types": [
+     "scaler"
+    ]
+   },
+   "epochs_data": {
+    "types": [
+     "array"
+    ]
+   }
+  },
+  "outputs": {
+   "X": {
+    "accepted_ports": [
+     "X",
+     "x",
+     "array",
+     "shape (n_epochs, n_channels, n_times)"
+    ],
+    "types": [
+     "x",
+     "array"
+    ]
+   }
+  },
+  "category": "decoding",
+  "sub_category": "scaler",
+  "module_name": "mne.decoding",
+  "class_name": "Scaler",
+  "api_reference": "mne.decoding:Scaler.transform",
+  "api_optional_arguments": [],
+  "api_placeholder": "mne.decoding:Scaler.*"
+ },
+ "Scaler.fit_transform": {
+  "inputs": {
+   "scaler": {
+    "types": [
+     "scaler"
+    ]
+   },
+   "epochs_data": {
+    "types": [
+     "array"
+    ]
+   },
+   "y": {
+    "optional": true,
+    "types": [
+     "y",
+     "array"
+    ]
+   }
+  },
+  "outputs": {
+   "X": {
+    "accepted_ports": [
+     "X",
+     "x",
+     "array",
+     "shape (n_epochs, n_channels, n_times)"
+    ],
+    "types": [
+     "x",
+     "array"
+    ]
+   }
+  },
+  "category": "decoding",
+  "sub_category": "scaler",
+  "module_name": "mne.decoding",
+  "class_name": "Scaler",
+  "api_reference": "mne.decoding:Scaler.fit_transform",
+  "api_optional_arguments": [
+   "y"
+  ],
+  "api_placeholder": "mne.decoding:Scaler.*"
+ },
  "Scaler.inverse_transform": {
   "inputs": {
    "scaler": {
@@ -3826,7 +4009,9 @@
  "SlidingEstimator": {
   "inputs": {
    "base_estimator": {
-    "accepted_ports": []
+    "types": [
+     "any"
+    ]
    }
   },
   "parameters": {
@@ -3905,6 +4090,12 @@
     ]
    }
   },
+  "parameters": {
+   "fit_params": {
+    "gui": "DictGui",
+    "default": {}
+   }
+  },
   "outputs": {
    "slidingestimator": {
     "accepted_ports": [
@@ -3942,6 +4133,12 @@
     "types": [
      "array"
     ]
+   }
+  },
+  "parameters": {
+   "fit_params": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -5046,6 +5243,12 @@
      "y",
      "array"
     ]
+   }
+  },
+  "parameters": {
+   "fit_params": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -9992,6 +10195,7 @@
   "category": "forward",
   "sub_category": "bem",
   "module_name": "mne.bem",
+  "uses_freesurfer": true,
   "api_reference": "mne.bem:convert_flash_mris",
   "api_optional_arguments": [
    "flash30",
@@ -10773,9 +10977,13 @@
     "none_select": true
    }
   },
+  "outputs": {
+   "subject": {}
+  },
   "category": "forward",
   "sub_category": "bem",
   "module_name": "mne.bem",
+  "uses_freesurfer": true,
   "api_reference": "mne.bem:make_flash_bem",
   "api_optional_arguments": [
    "overwrite",
@@ -11067,9 +11275,13 @@
     "none_select": true
    }
   },
+  "outputs": {
+   "subject": {}
+  },
   "category": "forward",
   "sub_category": "bem",
   "module_name": "mne.bem",
+  "uses_freesurfer": true,
   "api_reference": "mne.bem:make_scalp_surfaces",
   "api_optional_arguments": [
    "subjects_dir",
@@ -11251,9 +11463,13 @@
     "none_select": true
    }
   },
+  "outputs": {
+   "subject": {}
+  },
   "category": "forward",
   "sub_category": "bem",
   "module_name": "mne.bem",
+  "uses_freesurfer": true,
   "api_reference": "mne.bem:make_watershed_bem",
   "api_optional_arguments": [
    "subjects_dir",
@@ -11267,6 +11483,11 @@
    "T1",
    "brainmask",
    "verbose"
+  ],
+  "subject_files": [
+   "bem/inner_skull.surf",
+   "bem/outer_skull.surf",
+   "bem/outer_skin.surf"
   ]
  },
  "morph_source_spaces": {
@@ -17065,6 +17286,62 @@
    "verbose"
   ]
  },
+ "create_info": {
+  "parameters": {
+   "ch_names": {
+    "types": [
+     "list",
+     "int"
+    ],
+    "gui": "MultiTypeGui",
+    "default": []
+   },
+   "sfreq": {
+    "gui": "FloatGui",
+    "default": 0.0
+   },
+   "ch_types": {
+    "types": [
+     "list",
+     "str"
+    ],
+    "gui": "MultiTypeGui",
+    "default": "misc"
+   },
+   "verbose": {
+    "types": [
+     "bool",
+     "str",
+     "int"
+    ],
+    "gui": "MultiTypeGui",
+    "default": null,
+    "none_select": true
+   }
+  },
+  "outputs": {
+   "info": {
+    "accepted_ports": [
+     "info",
+     "info_from",
+     "info_to",
+     "montage",
+     "pos"
+    ],
+    "types": [
+     "info",
+     "validateddict"
+    ]
+   }
+  },
+  "category": "most_used_classes",
+  "module_name": "mne",
+  "api_reference": "mne:create_info",
+  "api_optional_arguments": [
+   "ch_types",
+   "verbose"
+  ]
+ },
  "Epochs": {
   "inputs": {
    "raw": {
@@ -18568,6 +18845,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -18917,6 +19198,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -19052,6 +19337,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -19258,6 +19547,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -22089,6 +22382,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -22380,6 +22677,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -22433,6 +22734,161 @@
    "verbose"
   ],
   "api_placeholder": "mne:Epochs.*"
+ },
+ "EpochsArray": {
+  "inputs": {
+   "data": {
+    "types": [
+     "array"
+    ]
+   },
+   "info": {
+    "accepted_ports": [
+     "info",
+     "info_from",
+     "info_to",
+     "montage",
+     "pos"
+    ],
+    "types": [
+     "info"
+    ]
+   },
+   "events": {
+    "optional": true,
+    "types": [
+     "events"
+    ]
+   },
+   "event_id": {
+    "optional": true,
+    "types": [
+     "event_id"
+    ]
+   }
+  },
+  "parameters": {
+   "tmin": {
+    "gui": "FloatGui",
+    "default": 0.0
+   },
+   "reject": {
+    "gui": "DictGui",
+    "default": null,
+    "none_select": true
+   },
+   "flat": {
+    "gui": "DictGui",
+    "default": null,
+    "none_select": true
+   },
+   "reject_tmin": {
+    "gui": "FloatGui",
+    "default": null,
+    "none_select": true
+   },
+   "reject_tmax": {
+    "gui": "FloatGui",
+    "default": null,
+    "none_select": true
+   },
+   "baseline": {
+    "gui": "DualTupleGui",
+    "default": null,
+    "none_select": true
+   },
+   "proj": {
+    "types": [
+     "bool",
+     "combo"
+    ],
+    "gui": "MultiTypeGui",
+    "type_kwargs": {
+     "combo": {
+      "options": [
+       "delayed"
+      ]
+     }
+    },
+    "default": true
+   },
+   "on_missing": {
+    "gui": "ComboGui",
+    "options": [
+     "raise",
+     "warn",
+     "ignore"
+    ],
+    "default": "raise"
+   },
+   "metadata": {
+    "gui": "DataFrameGui",
+    "default": null,
+    "none_select": true
+   },
+   "selection": {
+    "gui": "ListGui",
+    "default": null,
+    "none_select": true
+   },
+   "on_outside": {
+    "gui": "ComboGui",
+    "options": [
+     "warn",
+     "raise",
+     "ignore"
+    ],
+    "default": "warn"
+   },
+   "drop_log": {
+    "gui": "TupleGui",
+    "default": null,
+    "none_select": true
+   },
+   "raw_sfreq": {
+    "gui": "FloatGui",
+    "default": null,
+    "none_select": true
+   },
+   "verbose": {
+    "types": [
+     "bool",
+     "str",
+     "int"
+    ],
+    "gui": "MultiTypeGui",
+    "default": null,
+    "none_select": true
+   }
+  },
+  "outputs": {
+   "epochs": {
+    "types": [
+     "epochs"
+    ]
+   }
+  },
+  "category": "most_used_classes",
+  "module_name": "mne",
+  "api_reference": "mne:EpochsArray",
+  "api_optional_arguments": [
+   "events",
+   "tmin",
+   "event_id",
+   "reject",
+   "flat",
+   "reject_tmin",
+   "reject_tmax",
+   "baseline",
+   "proj",
+   "on_missing",
+   "metadata",
+   "selection",
+   "on_outside",
+   "drop_log",
+   "raw_sfreq",
+   "verbose"
+  ]
  },
  "Evoked": {
   "parameters": {
@@ -22647,6 +23103,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -24915,6 +25375,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -25036,6 +25500,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -25239,6 +25707,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -28113,6 +28585,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -28406,6 +28882,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -28459,6 +28939,78 @@
    "verbose"
   ],
   "api_placeholder": "mne:Evoked.*"
+ },
+ "EvokedArray": {
+  "inputs": {
+   "data": {
+    "types": [
+     "array"
+    ]
+   },
+   "info": {
+    "accepted_ports": [
+     "info",
+     "info_from",
+     "info_to",
+     "montage",
+     "pos"
+    ],
+    "types": [
+     "info"
+    ]
+   }
+  },
+  "parameters": {
+   "tmin": {
+    "gui": "FloatGui",
+    "default": 0.0
+   },
+   "comment": {
+    "gui": "StringGui",
+    "default": ""
+   },
+   "nave": {
+    "gui": "IntGui",
+    "default": 1
+   },
+   "kind": {
+    "gui": "StringGui",
+    "default": "average"
+   },
+   "baseline": {
+    "gui": "DualTupleGui",
+    "default": null,
+    "none_select": true
+   },
+   "verbose": {
+    "types": [
+     "bool",
+     "str",
+     "int"
+    ],
+    "gui": "MultiTypeGui",
+    "default": null,
+    "none_select": true
+   }
+  },
+  "outputs": {
+   "evoked": {
+    "types": [
+     "evoked"
+    ]
+   }
+  },
+  "category": "most_used_classes",
+  "module_name": "mne",
+  "api_reference": "mne:EvokedArray",
+  "api_optional_arguments": [
+   "tmin",
+   "comment",
+   "nave",
+   "kind",
+   "baseline",
+   "verbose"
+  ]
  },
  "Info.normalize_proj": {
   "inputs": {
@@ -28519,6 +29071,12 @@
     "types": [
      "info"
     ]
+   }
+  },
+  "parameters": {
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "category": "most_used_classes",
@@ -29755,6 +30313,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -31132,6 +31694,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -31258,6 +31824,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -33641,6 +34211,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -33791,6 +34365,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -34084,6 +34662,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -34137,6 +34719,70 @@
    "verbose"
   ],
   "api_placeholder": "mne.io:Raw.*"
+ },
+ "RawArray": {
+  "inputs": {
+   "data": {
+    "types": [
+     "array"
+    ]
+   },
+   "info": {
+    "accepted_ports": [
+     "info",
+     "info_from",
+     "info_to",
+     "montage",
+     "pos"
+    ],
+    "types": [
+     "info"
+    ]
+   }
+  },
+  "parameters": {
+   "first_samp": {
+    "gui": "IntGui",
+    "default": 0
+   },
+   "copy": {
+    "gui": "ComboGui",
+    "options": [
+     "data",
+     "info",
+     "both",
+     "auto"
+    ],
+    "default": "auto",
+    "none_select": true
+   },
+   "verbose": {
+    "types": [
+     "bool",
+     "str",
+     "int"
+    ],
+    "gui": "MultiTypeGui",
+    "default": null,
+    "none_select": true
+   }
+  },
+  "outputs": {
+   "raw": {
+    "types": [
+     "raw"
+    ]
+   }
+  },
+  "category": "most_used_classes",
+  "sub_category": "io",
+  "module_name": "mne.io",
+  "api_reference": "mne.io:RawArray",
+  "api_optional_arguments": [
+   "first_samp",
+   "copy",
+   "verbose"
+  ]
  },
  "apply_volume_registration": {
   "inputs": {
@@ -35240,6 +35886,7 @@
   },
   "category": "mri",
   "module_name": "mne",
+  "uses_freesurfer": true,
   "api_reference": "mne:create_default_subject",
   "api_optional_arguments": [
    "fs_home",
@@ -41522,7 +42169,12 @@
    }
   },
   "outputs": {
-   "angle": {}
+   "angle": {
+    "types": [
+     "angle",
+     "array"
+    ]
+   }
   },
   "category": "preprocessing",
   "sub_category": "eyetracking",
@@ -43968,6 +44620,86 @@
    "only_data_chs"
   ],
   "api_placeholder": "mne.preprocessing:ICA.*"
+ },
+ "ica_find_ecg_events": {
+  "inputs": {
+   "raw": {
+    "accepted_ports": [
+     "raw",
+     "evoked",
+     "inst",
+     "other",
+     "raw_er",
+     "raw_event"
+    ],
+    "types": [
+     "raw"
+    ]
+   },
+   "ecg_source": {
+    "types": [
+     "array"
+    ]
+   }
+  },
+  "parameters": {
+   "event_id": {
+    "gui": "IntGui",
+    "default": 999
+   },
+   "tstart": {
+    "gui": "FloatGui",
+    "default": 0.0
+   },
+   "l_freq": {
+    "gui": "FloatGui",
+    "default": 5.0
+   },
+   "h_freq": {
+    "gui": "FloatGui",
+    "default": 35.0
+   },
+   "qrs_threshold": {
+    "types": [
+     "float",
+     "str"
+    ],
+    "gui": "MultiTypeGui",
+    "default": "auto"
+   },
+   "verbose": {
+    "types": [
+     "bool",
+     "str",
+     "int"
+    ],
+    "gui": "MultiTypeGui",
+    "default": null,
+    "none_select": true
+   }
+  },
+  "outputs": {
+   "ecg_events": {
+    "accepted_ports": [
+     "ecg_events",
+     "array"
+    ],
+    "types": [
+     "events"
+    ]
+   }
+  },
+  "category": "preprocessing",
+  "module_name": "mne.preprocessing",
+  "api_reference": "mne.preprocessing:ica_find_ecg_events",
+  "api_optional_arguments": [
+   "event_id",
+   "tstart",
+   "l_freq",
+   "h_freq",
+   "qrs_threshold",
+   "verbose"
+  ]
  },
  "ica_find_eog_events": {
   "inputs": {
@@ -47269,6 +48001,52 @@
   ],
   "api_placeholder": "mne.preprocessing:Xdawn.*"
  },
+ "Xdawn.transform": {
+  "inputs": {
+   "xdawn": {
+    "types": [
+     "xdawn"
+    ]
+   },
+   "inst": {
+    "accepted_ports": [
+     "inst",
+     "epochs",
+     "epochs_list",
+     "evoked",
+     "all_evoked",
+     "all_inst",
+     "evokeds"
+    ],
+    "types": [
+     "epochs",
+     "evoked",
+     "array"
+    ]
+   }
+  },
+  "outputs": {
+   "X": {
+    "accepted_ports": [
+     "X",
+     "x",
+     "ndarray",
+     "shape ([n_epochs, ]n_components * n_event_types, n_times)"
+    ],
+    "types": [
+     "x",
+     "array"
+    ]
+   }
+  },
+  "category": "preprocessing",
+  "sub_category": "xdawn",
+  "module_name": "mne.preprocessing",
+  "class_name": "Xdawn",
+  "api_reference": "mne.preprocessing:Xdawn.transform",
+  "api_optional_arguments": [],
+  "api_placeholder": "mne.preprocessing:Xdawn.*"
+ },
  "Xdawn.apply": {
   "inputs": {
    "xdawn": {
@@ -47345,6 +48123,10 @@
    "fname": {
     "gui": "PathGui",
     "default": ""
+   },
+   "params": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -53749,6 +54531,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -55602,6 +56388,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -57364,6 +58154,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -60065,6 +60859,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -61746,6 +62544,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -63581,6 +64383,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -64452,6 +65258,16 @@
   ]
  },
  "combine_adjacency": {
+  "inputs": {
+   "structure": {
+    "types": [
+     "any"
+    ],
+    "list": true,
+    "all_routes": true,
+    "all_conditions": true
+   }
+  },
   "outputs": {
    "adjacency": {
     "accepted_ports": [
@@ -64887,6 +65703,43 @@
    "effects",
    "correction",
    "return_pvals"
+  ]
+ },
+ "f_oneway": {
+  "inputs": {
+   "args": {
+    "types": [
+     "array"
+    ],
+    "list": true,
+    "all_routes": true,
+    "all_conditions": true
+   }
+  },
+  "parameters": {
+   "sigma": {
+    "gui": "FloatGui",
+    "default": 0.0
+   },
+   "method": {
+    "gui": "StringGui",
+    "default": "relative"
+   }
+  },
+  "outputs": {
+   "f_value": {
+    "types": [
+     "f_value"
+    ]
+   }
+  },
+  "category": "statistics",
+  "sub_category": "stats",
+  "module_name": "mne.stats",
+  "api_reference": "mne.stats:f_oneway",
+  "api_optional_arguments": [
+   "sigma",
+   "method"
   ]
  },
  "f_threshold_mway_rm": {
@@ -66718,6 +67571,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -76523,6 +77380,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -81411,6 +82272,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -85379,6 +86244,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "method_kw": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -91049,6 +91918,10 @@
    "time_viewer": {
     "gui": "BoolGui",
     "default": false
+   },
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "category": "visualization",
@@ -91103,6 +91976,16 @@
   "api_placeholder": "mne.viz:Brain.*"
  },
  "centers_to_edges": {
+  "inputs": {
+   "arrays": {
+    "types": [
+     "array"
+    ],
+    "list": true,
+    "all_routes": true,
+    "all_conditions": true
+   }
+  },
   "outputs": {
    "arrays": {
     "accepted_ports": [
@@ -91175,7 +92058,9 @@
  "clear_3d_figure": {
   "inputs": {
    "figure": {
-    "accepted_ports": []
+    "types": [
+     "any"
+    ]
    }
   },
   "category": "visualization",
@@ -91190,6 +92075,12 @@
     "types": [
      "array"
     ]
+   }
+  },
+  "parameters": {
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -91234,6 +92125,12 @@
     ]
    }
   },
+  "parameters": {
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
+   }
+  },
   "category": "visualization",
   "sub_category": "viz.clickableimage",
   "module_name": "mne.viz",
@@ -91248,6 +92145,12 @@
     "types": [
      "clickableimage"
     ]
+   }
+  },
+  "parameters": {
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -91268,7 +92171,9 @@
  "close_3d_figure": {
   "inputs": {
    "figure": {
-    "accepted_ports": []
+    "types": [
+     "any"
+    ]
    }
   },
   "category": "visualization",
@@ -92193,6 +93098,16 @@
   "api_placeholder": "mne.viz:LayeredMesh.*"
  },
  "link": {
+  "inputs": {
+   "figs": {
+    "types": [
+     "any"
+    ],
+    "list": true,
+    "all_routes": true,
+    "all_conditions": true
+   }
+  },
   "parameters": {
    "include_events": {
     "gui": "ListGui",
@@ -93108,6 +94023,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -98850,6 +99769,10 @@
     "gui": "MultiTypeGui",
     "default": null,
     "none_select": true
+   },
+   "kwargs": {
+    "gui": "DictGui",
+    "default": {}
    }
   },
   "outputs": {
@@ -100042,7 +100965,9 @@
  "set_3d_title": {
   "inputs": {
    "figure": {
-    "accepted_ports": []
+    "types": [
+     "any"
+    ]
    }
   },
   "parameters": {
@@ -100087,7 +101012,9 @@
  "set_3d_view": {
   "inputs": {
    "figure": {
-    "accepted_ports": []
+    "types": [
+     "any"
+    ]
    }
   },
   "parameters": {

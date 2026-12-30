@@ -185,13 +185,17 @@ the nodes that pass its audit (see AUDIT.md).
 # mne-nodes: mne.beamformer:trap_music
 
 # mne-nodes-category: most_used_classes
+# mne-nodes: mne:create_info
 # mne-nodes: mne:Epochs
 # mne-nodes: mne:Epochs.*
+# mne-nodes: mne:EpochsArray -> epochs
 # mne-nodes: mne:Evoked
 # mne-nodes: mne:Evoked.*
+# mne-nodes: mne:EvokedArray -> evoked
 # mne-nodes: mne:Info.*
 # mne-nodes: mne.io:Raw
 # mne-nodes: mne.io:Raw.*
+# mne-nodes: mne.io:RawArray -> raw
 
 # mne-nodes-category: mri
 # mne-nodes: mne.transforms:apply_volume_registration
@@ -280,7 +284,7 @@ the nodes that pass its audit (see AUDIT.md).
 # mne-nodes: mne.chpi:head_pos_to_trans_rot_t
 # mne-nodes: mne.preprocessing:ICA
 # mne-nodes: mne.preprocessing:ICA.*
-# mne-nodes: mne.preprocessing:ica_find_ecg_events
+# mne-nodes: mne.preprocessing:ica_find_ecg_events -> ecg_events
 # mne-nodes: mne.preprocessing:ica_find_eog_events
 # mne-nodes: mne.preprocessing:infomax
 # mne-nodes: mne.preprocessing.eyetracking:interpolate_blinks

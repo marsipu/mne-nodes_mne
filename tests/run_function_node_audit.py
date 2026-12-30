@@ -227,6 +227,7 @@ class NodeAuditor:
         """Execute a node like a generated pipeline and return its outputs."""
         from audit_data import node_values
         from mne_nodes.backend.conditions import as_list
+        from mne_nodes.backend.function_calls import call_function
         from mne_nodes.backend.io_registry import resolve_function_object
 
         meta = self.ct.get_function_meta(name)
@@ -276,7 +277,7 @@ class NodeAuditor:
             if parameter not in self.pool:
                 raise MissingInput(f"parameter {parameter}")
             params[parameter] = _copy(self._pool_value(parameter))
-        result = function(**{**params, **kwargs})
+        result = call_function(function, {**params, **kwargs})
         outputs = list(meta["outputs"])
         if len(outputs) > 1:
             if not isinstance(result, (tuple, list)) or len(result) != len(outputs):

@@ -1,19 +1,19 @@
 # Audit of the mne-functions nodes
 
-Generated on 2026-12-27 with mne 1.13.2 by `tests/run_function_node_audit.py`.
+Generated on 2026-12-30 with mne 1.13.2 by `tests/run_function_node_audit.py`.
 
-Every node is rendered in a node viewer and executed with its default parameters and inputs from the tiny_bids dataset of mne-nodes and its test derivatives (see `tests/audit_data.py`), with a timeout of 300 s. Only the 1213 nodes that pass, and those that need external software and were tested manually, are in the configuration; the others are listed below until they are fixed.
+Every node is rendered in a node viewer and executed with its default parameters and inputs from the tiny_bids dataset of mne-nodes and its test derivatives (see `tests/audit_data.py`), with a timeout of 300 s. Only the 1224 nodes that pass, and those that need external software and were tested manually, are in the configuration; the others are listed below until they are fixed.
 
 ## Summary
 
 | Result | Nodes |
 | --- | ---: |
-| Audited | 1276 |
-| Kept in the configuration | 1218 |
+| Audited | 1280 |
+| Kept in the configuration | 1229 |
 | Failed to render | 0 |
-| Executed without errors | 1213 |
+| Executed without errors | 1224 |
 | Kept, needs external software and was tested manually | 5 |
-| Failed | 44 |
+| Failed | 37 |
 | Not executed, test data could not be computed | 6 |
 | Not executed | 8 |
 
@@ -31,61 +31,54 @@ Every node is rendered in a node viewer and executed with its default parameters
 
 | Node | Reason |
 | --- | --- |
-| `AverageTFR.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.tfr.AverageTFR'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- run_function_node_audit.py:280 run) |
-| `AverageTFRArray.add_reference_channels` | RuntimeError: Average reference already applied to data. (reference.py:257 add_reference_channels <- channels.py:814 add_reference_channels <- run_function_node_audit.py:280 run) |
-| `BaseTFR.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.tfr.AverageTFR'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- run_function_node_audit.py:280 run) |
+| `AverageTFR.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.tfr.AverageTFR'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- function_calls.py:82 call_function) |
+| `AverageTFRArray.add_reference_channels` | RuntimeError: Average reference already applied to data. (reference.py:257 add_reference_channels <- channels.py:814 add_reference_channels <- function_calls.py:82 call_function) |
+| `BaseTFR.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.tfr.AverageTFR'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- function_calls.py:82 call_function) |
 | `Brain.set_silhouette_line_width` | RuntimeError: Could not find neighbor for vertex 2562 / 10242. (surface.py:1277 _create_surf_spacing <- surface.py:1232 _decimate_surface_ico_oct <- _brain.py:4069 _add_silhouette) |
-| `Dipole.time_as_index` | AttributeError: 'Dipole' object has no attribute 'info' (mixin.py:552 time_as_index <- run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `DipoleFixed.crop` | AttributeError: 'DipoleFixed' object has no attribute '_raw_times' (mixin.py:684 crop <- <decorator-gen-164>:12 crop <- run_function_node_audit.py:280 run) |
+| `Dipole.time_as_index` | AttributeError: 'Dipole' object has no attribute 'info' (mixin.py:552 time_as_index <- function_calls.py:82 call_function <- run_function_node_audit.py:280 run) |
+| `DipoleFixed.crop` | AttributeError: 'DipoleFixed' object has no attribute '_raw_times' (mixin.py:684 crop <- <decorator-gen-164>:12 crop <- function_calls.py:82 call_function) |
 | `DipoleFixed.decimate` | TypeError: inst must be an instance of BaseEpochs, Evoked, or BaseTFR, got <class 'mne.dipole.DipoleFixed'> instead. (check.py:703 _validate_type <- mixin.py:730 decimate <- <decorator-gen-165>:12 decimate) |
-| `Epochs.reconstruct_proj` | AttributeError: 'EpochsFIF' object has no attribute 'data' (proj.py:677 reconstruct_proj <- <decorator-gen-24>:12 reconstruct_proj <- run_function_node_audit.py:280 run) |
-| `EpochsSpectrum.add_channels` | ValueError: All data dimensions except channels must match, got [366 13] != [ 1 13] (channels.py:738 add_channels <- run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `EpochsSpectrum.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.spectrum.EpochsSpectrum'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- run_function_node_audit.py:280 run) |
-| `EpochsSpectrumArray.add_channels` | ValueError: All data dimensions except channels must match, got [366 13] != [ 1 13] (channels.py:738 add_channels <- run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `EpochsSpectrumArray.add_reference_channels` | RuntimeError: Average reference already applied to data. (reference.py:257 add_reference_channels <- channels.py:814 add_reference_channels <- run_function_node_audit.py:280 run) |
-| `EpochsSpectrumArray.to_data_frame` | ValueError: cannot reshape array of size 42822 into shape (366,9) (spectrum.py:1053 to_data_frame <- <decorator-gen-177>:12 to_data_frame <- run_function_node_audit.py:280 run) |
-| `EpochsTFR.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.tfr.EpochsTFR'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- run_function_node_audit.py:280 run) |
-| `EpochsTFRArray.add_reference_channels` | RuntimeError: Average reference already applied to data. (reference.py:257 add_reference_channels <- channels.py:814 add_reference_channels <- run_function_node_audit.py:280 run) |
-| `FilterEstimator.transform` | TypeError: FilterEstimator.transform() missing 1 required positional argument: 'X' (run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `MixedSourceEstimate.transform` | AttributeError: 'MixedSourceEstimate' object has no attribute 'lh_vertno' (source_estimate.py:1424 transform <- run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `MixedVectorSourceEstimate.apply_hilbert` | IndexError: index 3 is out of bounds for axis 1 with size 3 (filter.py:2821 apply_hilbert <- <decorator-gen-161>:12 apply_hilbert <- run_function_node_audit.py:280 run) |
+| `Epochs.reconstruct_proj` | AttributeError: 'EpochsFIF' object has no attribute 'data' (proj.py:677 reconstruct_proj <- <decorator-gen-24>:12 reconstruct_proj <- function_calls.py:82 call_function) |
+| `EpochsSpectrum.add_channels` | ValueError: All data dimensions except channels must match, got [366 13] != [ 1 13] (channels.py:738 add_channels <- function_calls.py:82 call_function <- run_function_node_audit.py:280 run) |
+| `EpochsSpectrum.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.spectrum.EpochsSpectrum'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- function_calls.py:82 call_function) |
+| `EpochsSpectrumArray.add_channels` | ValueError: All data dimensions except channels must match, got [366 13] != [ 1 13] (channels.py:738 add_channels <- function_calls.py:82 call_function <- run_function_node_audit.py:280 run) |
+| `EpochsSpectrumArray.add_reference_channels` | RuntimeError: Average reference already applied to data. (reference.py:257 add_reference_channels <- channels.py:814 add_reference_channels <- function_calls.py:82 call_function) |
+| `EpochsSpectrumArray.to_data_frame` | ValueError: cannot reshape array of size 42822 into shape (366,9) (spectrum.py:1053 to_data_frame <- <decorator-gen-177>:12 to_data_frame <- function_calls.py:82 call_function) |
+| `EpochsTFR.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.tfr.EpochsTFR'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- function_calls.py:82 call_function) |
+| `EpochsTFRArray.add_reference_channels` | RuntimeError: Average reference already applied to data. (reference.py:257 add_reference_channels <- channels.py:814 add_reference_channels <- function_calls.py:82 call_function) |
+| `MixedSourceEstimate.transform` | AttributeError: 'MixedSourceEstimate' object has no attribute 'lh_vertno' (source_estimate.py:1424 transform <- function_calls.py:82 call_function <- run_function_node_audit.py:280 run) |
+| `MixedVectorSourceEstimate.apply_hilbert` | IndexError: index 3 is out of bounds for axis 1 with size 3 (filter.py:2821 apply_hilbert <- <decorator-gen-161>:12 apply_hilbert <- function_calls.py:82 call_function) |
 | `MixedVectorSourceEstimate.to_data_frame` | ValueError: Must pass 2-d input. shape=(46, 3, 212) (construction.py:549 _ensure_2d <- construction.py:277 ndarray_to_mgr <- frame.py:814 __init__) |
-| `MixedVectorSourceEstimate.transform` | AttributeError: 'MixedVectorSourceEstimate' object has no attribute 'lh_vertno' (source_estimate.py:1424 transform <- run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `PSDEstimator.transform` | TypeError: PSDEstimator.transform() missing 1 required positional argument: 'X' (run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `Raw.reconstruct_proj` | AttributeError: 'Raw' object has no attribute 'data' (proj.py:677 reconstruct_proj <- <decorator-gen-24>:12 reconstruct_proj <- run_function_node_audit.py:280 run) |
-| `RawTFR.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.tfr.RawTFR'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- run_function_node_audit.py:280 run) |
-| `RawTFRArray.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.tfr.RawTFRArray'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- run_function_node_audit.py:280 run) |
-| `SSD.fit` | AttributeError: 'SSD' object has no attribute 'R_func' (base.py:230 fit <- ssd.py:268 fit <- run_function_node_audit.py:280 run) |
+| `MixedVectorSourceEstimate.transform` | AttributeError: 'MixedVectorSourceEstimate' object has no attribute 'lh_vertno' (source_estimate.py:1424 transform <- function_calls.py:82 call_function <- run_function_node_audit.py:280 run) |
+| `Raw.reconstruct_proj` | AttributeError: 'Raw' object has no attribute 'data' (proj.py:677 reconstruct_proj <- <decorator-gen-24>:12 reconstruct_proj <- function_calls.py:82 call_function) |
+| `RawTFR.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.tfr.RawTFR'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- function_calls.py:82 call_function) |
+| `RawTFRArray.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.tfr.RawTFRArray'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- function_calls.py:82 call_function) |
+| `SSD.fit` | AttributeError: 'SSD' object has no attribute 'R_func' (base.py:230 fit <- ssd.py:268 fit <- function_calls.py:82 call_function) |
 | `SSD.fit_transform` | AttributeError: 'SSD' object has no attribute 'R_func' (base.py:230 fit <- ssd.py:268 fit <- base.py:907 fit_transform) |
-| `Scaler.fit_transform` | TypeError: Scaler.fit_transform() missing 1 required positional argument: 'X' (run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `Scaler.transform` | TypeError: Scaler.transform() missing 1 required positional argument: 'X' (run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `Spectrum.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.spectrum.Spectrum'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- run_function_node_audit.py:280 run) |
-| `SpectrumArray.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.spectrum.SpectrumArray'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- run_function_node_audit.py:280 run) |
-| `VectorSourceEstimate.apply_hilbert` | IndexError: index 3 is out of bounds for axis 1 with size 3 (filter.py:2821 apply_hilbert <- <decorator-gen-161>:12 apply_hilbert <- run_function_node_audit.py:280 run) |
+| `Spectrum.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.spectrum.Spectrum'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- function_calls.py:82 call_function) |
+| `SpectrumArray.add_reference_channels` | TypeError: inst should be Raw, Epochs, or Evoked instead of <class 'mne.time_frequency.spectrum.SpectrumArray'>. (reference.py:275 add_reference_channels <- channels.py:814 add_reference_channels <- function_calls.py:82 call_function) |
+| `VectorSourceEstimate.apply_hilbert` | IndexError: index 3 is out of bounds for axis 1 with size 3 (filter.py:2821 apply_hilbert <- <decorator-gen-161>:12 apply_hilbert <- function_calls.py:82 call_function) |
 | `VectorSourceEstimate.to_data_frame` | ValueError: Must pass 2-d input. shape=(46, 3, 132) (construction.py:549 _ensure_2d <- construction.py:277 ndarray_to_mgr <- frame.py:814 __init__) |
-| `VolSourceEstimate.transform` | AttributeError: 'VolSourceEstimate' object has no attribute 'lh_vertno' (source_estimate.py:1424 transform <- run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `VolVectorSourceEstimate.apply_hilbert` | IndexError: index 3 is out of bounds for axis 1 with size 3 (filter.py:2821 apply_hilbert <- <decorator-gen-161>:12 apply_hilbert <- run_function_node_audit.py:280 run) |
+| `VolSourceEstimate.transform` | AttributeError: 'VolSourceEstimate' object has no attribute 'lh_vertno' (source_estimate.py:1424 transform <- function_calls.py:82 call_function <- run_function_node_audit.py:280 run) |
+| `VolVectorSourceEstimate.apply_hilbert` | IndexError: index 3 is out of bounds for axis 1 with size 3 (filter.py:2821 apply_hilbert <- <decorator-gen-161>:12 apply_hilbert <- function_calls.py:82 call_function) |
 | `VolVectorSourceEstimate.to_data_frame` | ValueError: Must pass 2-d input. shape=(46, 3, 80) (construction.py:549 _ensure_2d <- construction.py:277 ndarray_to_mgr <- frame.py:814 __init__) |
-| `VolVectorSourceEstimate.transform` | AttributeError: 'VolVectorSourceEstimate' object has no attribute 'lh_vertno' (source_estimate.py:1424 transform <- run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `Xdawn.inverse_transform` | NotImplementedError: See Xdawn.apply() (xdawn.py:584 inverse_transform <- run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `Xdawn.transform` | TypeError: Xdawn.transform() missing 1 required positional argument: 'X' (run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `XdawnTransformer.fit` | AttributeError: 'XdawnTransformer' object has no attribute 'R_func' (base.py:245 fit <- xdawn.py:192 fit <- run_function_node_audit.py:280 run) |
-| `compute_fine_calibration` | RuntimeError: No usable segments found (_fine_cal.py:202 compute_fine_calibration <- <decorator-gen-532>:12 compute_fine_calibration <- run_function_node_audit.py:280 run) |
-| `extract_chpi_locs_kit` | TypeError: raw must be an instance of RawKIT, got <class 'mne.io.fiff.raw.Raw'> instead. (check.py:703 _validate_type <- chpi.py:277 extract_chpi_locs_kit <- <decorator-gen-1393>:12 extract_chpi_locs_kit) |
-| `f_oneway` | TypeError: reduce() of empty iterable with no initial value (parametric.py:172 f_oneway <- run_function_node_audit.py:280 run <- run_function_node_audit.py:203 audit) |
-| `ica_find_ecg_events` | OutputMismatch: Expected 3 values for ['ecg_events', 'ch_ECG', 'average_pulse'], got ndarray (run_function_node_audit.py:284 run <- run_function_node_audit.py:203 audit) |
+| `VolVectorSourceEstimate.transform` | AttributeError: 'VolVectorSourceEstimate' object has no attribute 'lh_vertno' (source_estimate.py:1424 transform <- function_calls.py:82 call_function <- run_function_node_audit.py:280 run) |
+| `Xdawn.inverse_transform` | NotImplementedError: See Xdawn.apply() (xdawn.py:584 inverse_transform <- function_calls.py:82 call_function <- run_function_node_audit.py:280 run) |
+| `XdawnTransformer.fit` | AttributeError: 'XdawnTransformer' object has no attribute 'R_func' (base.py:245 fit <- xdawn.py:192 fit <- function_calls.py:82 call_function) |
+| `compute_fine_calibration` | RuntimeError: No usable segments found (_fine_cal.py:202 compute_fine_calibration <- <decorator-gen-864>:12 compute_fine_calibration <- function_calls.py:82 call_function) |
+| `extract_chpi_locs_kit` | TypeError: raw must be an instance of RawKIT, got <class 'mne.io.fiff.raw.Raw'> instead. (check.py:703 _validate_type <- chpi.py:277 extract_chpi_locs_kit <- <decorator-gen-982>:12 extract_chpi_locs_kit) |
 | `plot_epochs_psd_topomap` | TypeError: Got unexpected keyword argument names for PSD method "multitaper". (check.py:1354 _check_method_kwargs <- spectrum.py:323 __init__ <- spectrum.py:1468 __init__) |
 
 ## Not executed, test data could not be computed
 
 | Node | Reason |
 | --- | --- |
-| `SSD.apply` | SSD.fit: AttributeError: 'SSD' object has no attribute 'R_func' (base.py:230 fit <- ssd.py:268 fit <- run_function_node_audit.py:280 run) |
-| `SSD.get_spectral_ratio` | SSD.fit: AttributeError: 'SSD' object has no attribute 'R_func' (base.py:230 fit <- ssd.py:268 fit <- run_function_node_audit.py:280 run) |
-| `SSD.inverse_transform` | SSD.fit: AttributeError: 'SSD' object has no attribute 'R_func' (base.py:230 fit <- ssd.py:268 fit <- run_function_node_audit.py:280 run) |
-| `SSD.transform` | SSD.fit: AttributeError: 'SSD' object has no attribute 'R_func' (base.py:230 fit <- ssd.py:268 fit <- run_function_node_audit.py:280 run) |
-| `XdawnTransformer.inverse_transform` | XdawnTransformer.fit: AttributeError: 'XdawnTransformer' object has no attribute 'R_func' (base.py:245 fit <- xdawn.py:192 fit <- run_function_node_audit.py:280 run) |
-| `XdawnTransformer.transform` | XdawnTransformer.fit: AttributeError: 'XdawnTransformer' object has no attribute 'R_func' (base.py:245 fit <- xdawn.py:192 fit <- run_function_node_audit.py:280 run) |
+| `SSD.apply` | SSD.fit: AttributeError: 'SSD' object has no attribute 'R_func' (base.py:230 fit <- ssd.py:268 fit <- function_calls.py:82 call_function) |
+| `SSD.get_spectral_ratio` | SSD.fit: AttributeError: 'SSD' object has no attribute 'R_func' (base.py:230 fit <- ssd.py:268 fit <- function_calls.py:82 call_function) |
+| `SSD.inverse_transform` | SSD.fit: AttributeError: 'SSD' object has no attribute 'R_func' (base.py:230 fit <- ssd.py:268 fit <- function_calls.py:82 call_function) |
+| `SSD.transform` | SSD.fit: AttributeError: 'SSD' object has no attribute 'R_func' (base.py:230 fit <- ssd.py:268 fit <- function_calls.py:82 call_function) |
+| `XdawnTransformer.inverse_transform` | XdawnTransformer.fit: AttributeError: 'XdawnTransformer' object has no attribute 'R_func' (base.py:245 fit <- xdawn.py:192 fit <- function_calls.py:82 call_function) |
+| `XdawnTransformer.transform` | XdawnTransformer.fit: AttributeError: 'XdawnTransformer' object has no attribute 'R_func' (base.py:245 fit <- xdawn.py:192 fit <- function_calls.py:82 call_function) |
 
 ## Not executed
 
@@ -183,11 +176,13 @@ Port names that accept the data of a class, derived from the API.
 | `ems` |  |
 | `eogregression` | model |
 | `epochs` | epochs_list, evoked, inst |
+| `epochsarray` |  |
 | `epochsspectrum` |  |
 | `epochsspectrumarray` |  |
 | `epochstfr` | epochs_tfr, tfr |
 | `epochstfrarray` |  |
 | `evoked` | all_evoked, all_inst, epochs, evokeds, inst |
+| `evokedarray` |  |
 | `evokedfield` |  |
 | `false` | adjacency |
 | `figure` | fig |
@@ -215,6 +210,7 @@ Port names that accept the data of a class, derived from the API.
 | `psdestimator` |  |
 | `randomstate` | random_state, rng, seed |
 | `raw` | evoked, inst, other, raw_er, raw_event |
+| `rawarray` |  |
 | `rawkit` | raw |
 | `rawtfr` | tfr |
 | `rawtfrarray` |  |
