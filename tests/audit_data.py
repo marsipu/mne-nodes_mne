@@ -468,6 +468,7 @@ class DataPool:
             "base_estimator": lambda: self._estimator(),
             "estimator": lambda: self._estimator(),
             "freq": lambda: 10.0,
+            "waveform": lambda: np.ones(5),
             "frequencies": lambda: self.get("freqs"),
         }
         # Instances by class name, e.g. for the receiver of a method
@@ -1010,7 +1011,7 @@ NODE_VALUES: dict[str, Any] = {
         "evoked": lambda pool, inst: [pool.get("evoked_egi")],
     },
     "export_raw": {"fname": "audit-raw.edf", "raw": _pool("raw_eeg")},
-    "export_epochs": {"fname": "audit-epo.set"},
+    "export_epochs": {"fname": "audit-function-epo.set"},
     "Evoked.get_peak": {"ch_type": "mag"},
     "Evoked.plot_field": {"surf_maps": _pool("surf_maps")},
     "plot_evoked_field": {"surf_maps": _pool("surf_maps")},
@@ -1159,6 +1160,22 @@ NODE_VALUES: dict[str, Any] = {
             pool.get("ica").get_sources(pool.get("raw")).get_data()[0]
         )
     },
+    "RawArray": lambda pool, inst: {
+        "data": pool.get("raw").get_data(),
+        "info": pool.get("raw").info,
+    },
+    "EpochsArray": lambda pool, inst: {
+        "data": pool.get("epochs").get_data(),
+        "info": pool.get("epochs").info,
+    },
+    "EvokedArray": lambda pool, inst: {
+        "data": pool.get("evoked").data,
+        "info": pool.get("evoked").info,
+    },
+    "create_info": {"ch_names": ["MEG 001"], "sfreq": 100.0},
+    "f_oneway": {"args": lambda pool, inst: np.array_split(pool.get("X"), 2)},
+    "combine_adjacency": {"structure": lambda pool, inst: [pool.get("adjacency"), 5]},
+    "centers_to_edges": {"arrays": lambda pool, inst: [pool.get("times")]},
     "corrmap": {
         "ch_type": "mag",
         "icas": lambda pool, inst: [pool.get("ica"), pool.get("ica")],
@@ -1245,8 +1262,9 @@ NODE_VALUES: dict[str, Any] = {
     "CSP.fit_transform": {"X": _pool("X"), "y": _pool("y")},
     "SPoC.inverse_transform": {"X": lambda pool, spoc: spoc.transform(pool.get("X"))},
     "Scaler": {"scalings": "mean"},
-    "Xdawn.fit": {"epochs": _pool("epochs_decoding")},
+    "Xdawn.fit": {"epochs": _pool("epochs_decoding"), "y": None},
     "Xdawn.apply": {"inst": _pool("epochs_decoding")},
+    "Xdawn.transform": {"inst": _pool("epochs_decoding")},
     "XdawnTransformer": {
         "info": lambda pool, inst: pool.get("epochs_decoding").info,
         "signal_cov": None,
@@ -1582,7 +1600,7 @@ NODE_VALUES: dict[str, Any] = {
         "src": _pool("vol_src"),
     },
     "VolVectorSourceEstimate.save_as_volume": {
-        "fname": "audit.nii.gz",
+        "fname": "audit-vector.nii.gz",
         "src": _pool("vol_src"),
     },
     "VolSourceEstimate.as_volume": {"src": _pool("vol_src")},

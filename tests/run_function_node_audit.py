@@ -175,7 +175,8 @@ class NodeAuditor:
         for name in self.functions:
             meta = self.ct.get_function_meta(name)
             for port, port_meta in meta["outputs"].items():
-                for alias in dict.fromkeys([port, *port_meta["accepted_ports"]]):
+                aliases = [port, *port_meta["accepted_ports"], *_types(port_meta)]
+                for alias in dict.fromkeys(aliases):
                     self.producers[alias].append(name)
         self.produced: dict[str, Any] = {}
         self.failed_producers: set[str] = set()
@@ -225,6 +226,8 @@ class NodeAuditor:
     def run(self, name: str, depth: int = 0) -> dict[str, Any]:
         """Execute a node like a generated pipeline and return its outputs."""
         from audit_data import node_values
+        from mne_nodes.backend.conditions import as_list
+        from mne_nodes.backend.function_calls import call_function
         from mne_nodes.backend.io_registry import resolve_function_object
 
         meta = self.ct.get_function_meta(name)
@@ -244,12 +247,16 @@ class NodeAuditor:
                 if port == receiver_port and method is not None or port in values:
                     continue
                 optional = port_meta.get("optional", False)
-                if optional and port not in SUPPLIED_OPTIONAL:
+                # Inputs which are parameters as well use the value of the node
+                if optional and (
+                    port not in SUPPLIED_OPTIONAL or port in meta["parameters"]
+                ):
                     continue
                 try:
-                    kwargs[port] = self.value(
-                        [port, *port_meta["accepted_ports"]], depth
+                    value = self.value(
+                        [port, *port_meta["accepted_ports"], *_types(port_meta)], depth
                     )
+                    kwargs[port] = as_list(value) if port_meta.get("list") else value
                 except MissingInput:
                     if not optional:
                         raise
@@ -259,7 +266,7 @@ class NodeAuditor:
         kwargs = {port: _copy(value) for port, value in kwargs.items()}
         for key, value in values.items():
             params.pop(key, None)
-            kwargs[key] = value
+            kwargs[key] = _copy(value)
         if receiver is not None:
             function = getattr(_copy(receiver), method)
         else:
@@ -270,7 +277,7 @@ class NodeAuditor:
             if parameter not in self.pool:
                 raise MissingInput(f"parameter {parameter}")
             params[parameter] = _copy(self._pool_value(parameter))
-        result = function(**{**params, **kwargs})
+        result = call_function(function, {**params, **kwargs})
         outputs = list(meta["outputs"])
         if len(outputs) > 1:
             if not isinstance(result, (tuple, list)) or len(result) != len(outputs):
@@ -342,7 +349,8 @@ class NodeAuditor:
             meta = self.ct.get_function_meta(producer)
             values = {}
             for port, value in outputs.items():
-                for alias in [port, *meta["outputs"][port]["accepted_ports"]]:
+                port_meta = meta["outputs"][port]
+                for alias in [port, *port_meta["accepted_ports"], *_types(port_meta)]:
                     values.setdefault(alias, value)
                     self.produced.setdefault(alias, value)
             if any(name in values for name in names):
@@ -388,6 +396,11 @@ class NodeAuditor:
             if type(value) is cls:
                 return value
         raise MissingInput(f"{class_name.lower()} (instance of {class_name})")
+
+
+def _types(port_meta: dict[str, Any]) -> list[str]:
+    """Return the data types of a port, except arrays, which can hold anything."""
+    return [t for t in port_meta.get("types", []) if t != "array"]
 
 
 def _missing_parameters(function: Any, kwargs: dict) -> list[str]:
@@ -754,7 +767,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     from mne_nodes.backend.mne_config import generate
 
     config, _, generation = generate(SCRIPT_PATH)
-    config = compact_plugin_config(config)
+    config = compact_plugin_config(config, versioned=False)
     # Workers load the plugin with the complete configuration
     plugin_dir = Path(tempfile.mkdtemp(prefix="mne-functions-audit-plugin-"))
     shutil.copy(SCRIPT_PATH, plugin_dir / SCRIPT_PATH.name)
