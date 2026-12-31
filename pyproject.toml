@@ -8,9 +8,11 @@ description = "This is a module scraping all functions and instantiatable classe
 requires-python = ">=3.11"
 dependencies = [
     "mne-nodes>=0.2.3.dev0",
-    "mne",
+    # The nodes need the optional dependencies of mne, except for the Qt binding,
+    # which mne-nodes installs. HED annotations need hedtools, which mne[full] lacks.
+    "mne[full-no-qt]",
+    "hedtools",
     "docutils",
-    "scikit-learn"
 ]
 dynamic = ["version"]
 readme = "README.md"
