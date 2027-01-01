@@ -19,6 +19,7 @@ Plot functions which the `plot` node of mne-nodes covers completely are left out
 ## Install and load
 
 Run `python -m pip install .` (or `python -m pip install -e .` for development).
+This also installs the optional dependencies of mne-python, which some nodes need.
 In mne-nodes, choose **Plugins > Load Installed Plugin...** and select
 `mne_functions`. Installation alone does not activate the plugin.
 For local loading without installation, select
