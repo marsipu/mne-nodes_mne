@@ -1,4 +1,4 @@
-"""Generate the configuration of mne-functions and audit its nodes.
+"""Generate the configuration of the mne plugin and audit its nodes.
 
 The configuration is generated from the API placeholders of
 ``mne_functions.py`` with the installed mne. Every node is added to a node viewer
@@ -45,7 +45,7 @@ from threading import Thread
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_DIR = REPO_ROOT / "src" / "mne_nodes_mne_functions"
+PACKAGE_DIR = REPO_ROOT / "src" / "mne_nodes_mne"
 SCRIPT_PATH = PACKAGE_DIR / "mne_functions.py"
 CONFIG_PATH = PACKAGE_DIR / "mne_functions_config.json"
 AUDIT_PATH = REPO_ROOT / "AUDIT.md"
@@ -122,7 +122,7 @@ def _summary(error: BaseException) -> str:
 def _create_controller(
     tiny_bids: Path, workdir: Path, subjects_dir: Path, config_path: Path
 ):
-    """Create a controller with the mne-functions plugin on a copy of tiny_bids."""
+    """Create a controller with the mne plugin on a copy of tiny_bids."""
     import mne_nodes.backend.controller as controller_module
     from mne_nodes.backend.controller import Controller
     from mne_nodes.backend.settings import Settings
@@ -153,7 +153,7 @@ def _create_controller(
 
 
 class NodeAuditor:
-    """Render and execute nodes of the mne-functions plugin."""
+    """Render and execute nodes of the mne plugin."""
 
     def __init__(self, tiny_bids: Path, workdir: Path, plugin_dir: Path):
         from qtpy.QtWidgets import QApplication
@@ -431,7 +431,7 @@ def _emit(message: dict[str, Any]) -> None:
 def _worker(names_file: Path, tiny_bids: Path, plugin_dir: Path) -> int:
     """Audit the nodes listed in a file and print a result line for each."""
     names = json.loads(names_file.read_text(encoding="utf-8"))
-    workdir = Path(tempfile.mkdtemp(prefix="mne-functions-audit-"))
+    workdir = Path(tempfile.mkdtemp(prefix="mne-plugin-audit-"))
     os.chdir(workdir)
     import mne_nodes
 
@@ -485,7 +485,7 @@ class WorkerRun:
         self.startup_timeout = 300.0
 
     def start(self) -> None:
-        directory = Path(tempfile.mkdtemp(prefix="mne-functions-audit-run-"))
+        directory = Path(tempfile.mkdtemp(prefix="mne-plugin-audit-run-"))
         names_file = directory / "names.json"
         names_file.write_text(json.dumps(self.remaining), encoding="utf-8")
         self.process = subprocess.Popen(
@@ -631,7 +631,7 @@ def _render_markdown(
         result for result in results if result["render"] not in ("ok", "unknown")
     ]
     lines = [
-        "# Audit of the mne-functions nodes",
+        "# Audit of the nodes of the mne plugin",
         "",
         f"Generated on {datetime.now().date().isoformat()} with mne "
         f"{import_module('mne').__version__} by `tests/run_function_node_audit.py`.",
@@ -785,7 +785,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     generation["covered"] = covered
     config = compact_plugin_config(config, versioned=False)
     # Workers load the plugin with the complete configuration
-    plugin_dir = Path(tempfile.mkdtemp(prefix="mne-functions-audit-plugin-"))
+    plugin_dir = Path(tempfile.mkdtemp(prefix="mne-plugin-audit-plugin-"))
     shutil.copy(SCRIPT_PATH, plugin_dir / SCRIPT_PATH.name)
     (plugin_dir / CONFIG_PATH.name).write_text(
         json.dumps(config, indent=1, cls=TypedJSONEncoder), encoding="utf-8"

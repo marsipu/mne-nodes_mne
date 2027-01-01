@@ -39,7 +39,7 @@ jobs:
           python -m pip install packaging
           version="${{ inputs.mne_version }}"
           if [ -z "$version" ]; then
-            current=$(cat src/mne_nodes_mne_functions/mne_version.txt 2> /dev/null || echo 0)
+            current=$(cat src/mne_nodes_mne/mne_version.txt 2> /dev/null || echo 0)
             version=$(python mne-nodes/development/latest_mne_release.py "$current")
           fi
           branch="update-mne-$version"
@@ -81,7 +81,7 @@ jobs:
           python - << 'EOF' >> "$GITHUB_OUTPUT"
           import json
           import subprocess
-          path = "src/mne_nodes_mne_functions/mne_functions_config.json"
+          path = "src/mne_nodes_mne/mne_functions_config.json"
           old = json.loads(subprocess.check_output(["git", "show", f"HEAD:{path}"]))
           with open(path, encoding="utf-8") as file:
               new = json.load(file)
@@ -93,7 +93,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.release.outputs.version }}
         run: |
-          git add src/mne_nodes_mne_functions AUDIT.md
+          git add src/mne_nodes_mne AUDIT.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "update-mne-$VERSION"

@@ -1,9 +1,9 @@
-# mne-nodes_mne-functions
+# mne-nodes_mne
 
 This is a plugin for [mne-nodes](https://github.com/marsipu/mne-nodes), which contains the functions, instantiatable classes and their methods from [mne-python](https://github.com/mne-tools/mne-python).
 
 The nodes are selected by the package API placeholders in
-`src/mne_nodes_mne_functions/mne_functions.py`, grouped by category directives
+`src/mne_nodes_mne/mne_functions.py`, grouped by category directives
 (`# mne-nodes-category: ...`). `module:Class.*` selects all public methods of a
 class. The configuration is generated from the latest stable release of
 [mne-python](https://github.com/mne-tools/mne-python) by the [audit](#audit),
@@ -21,9 +21,9 @@ Plot functions which the `plot` node of mne-nodes covers completely are left out
 Run `python -m pip install .` (or `python -m pip install -e .` for development).
 This also installs the optional dependencies of mne-python, which some nodes need.
 In mne-nodes, choose **Plugins > Load Installed Plugin...** and select
-`mne_functions`. Installation alone does not activate the plugin.
+`mne`. Installation alone does not activate the plugin.
 For local loading without installation, select
-`src/mne_nodes_mne_functions/mne_functions_config.json` using
+`src/mne_nodes_mne/mne_functions_config.json` using
 **Plugins > Load Plugin from Path**.
 
 ## Audit
@@ -80,7 +80,7 @@ changed.
 
 ## Package structure and publishing
 
-Runtime Python modules and JSON resources live in `src/mne_nodes_mne_functions/`.
+Runtime Python modules and JSON resources live in `src/mne_nodes_mne/`.
 The root contains `pyproject.toml`, `README.md` and the BSD-3-Clause `LICENSE`.
 Wheels and source distributions explicitly include the package and its resources.
 Versioning uses Git tags via Hatch-VCS, with a fallback for untagged source copies;
