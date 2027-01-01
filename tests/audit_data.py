@@ -1,4 +1,4 @@
-"""Data for executing the mne-functions nodes on the tiny_bids dataset.
+"""Data for executing the nodes of the mne plugin on the tiny_bids dataset.
 
 The ``DataPool`` computes data on first use from the recordings of the tiny_bids
 dataset of mne-nodes and its test derivatives

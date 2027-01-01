@@ -20,7 +20,7 @@ from collections.abc import Iterable
 from importlib.util import find_spec
 from pathlib import Path
 
-PACKAGE_DIR = Path(__file__).resolve().parents[1] / "src" / "mne_nodes_mne_functions"
+PACKAGE_DIR = Path(__file__).resolve().parents[1] / "src" / "mne_nodes_mne"
 CONFIG_PATH = PACKAGE_DIR / "mne_functions_config.json"
 
 # Used often in scripts, but not useful in a pipeline: nodes load and copy data
