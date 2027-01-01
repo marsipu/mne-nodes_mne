@@ -1,4 +1,4 @@
-# Audit of the mne-functions nodes
+# Audit of the nodes of the mne plugin
 
 Generated on 2026-12-30 with mne 1.13.2 by `tests/run_function_node_audit.py`.
 

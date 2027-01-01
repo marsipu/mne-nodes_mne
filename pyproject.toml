@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "mne-nodes_mne-functions"
+name = "mne-nodes_mne"
 description = "This is a module scraping all functions and instantiatable classes from mne-python."
 requires-python = ">=3.11"
 dependencies = [
@@ -26,13 +26,13 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/marsipu/mne-nodes_mne-functions"
+Repository = "https://github.com/marsipu/mne-nodes_mne"
 
 [project.entry-points."mne_nodes.plugins"]
-mne_functions = "mne_nodes_mne_functions"
+mne = "mne_nodes_mne"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/mne_nodes_mne_functions"]
+packages = ["src/mne_nodes_mne"]
 
 [tool.hatch.build.targets.sdist]
 include = ["/src", "/pyproject.toml", "/README.md", "/LICENSE"]
