@@ -60,6 +60,16 @@ to `tests/audit_selection.md`, without changing the configuration:
 python tests/run_function_node_audit.py --functions Raw.filter apply_inverse
 ```
 
+## Standard test
+
+The standard test of mne-nodes runs all nodes together in one pipeline of the
+application. `tests/node_data.py` provides the data of the audit for it and lists the
+nodes that can't be tested:
+
+```shell
+python -m mne_nodes.plugin_check --all-nodes
+```
+
 ## Usage
 
 mne-nodes suggests the nodes which many tutorials and examples of MNE-Python use, and

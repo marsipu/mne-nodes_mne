@@ -61,6 +61,9 @@ UNFITTED_METHODS = {
     "set_params",
     "get_metadata_routing",
 }
+# Nodes which look like plot nodes, but draw no figure of their own: an empty
+# scene, the class of brains and a colorbar in the axes of another figure
+NO_PLOTS = ("create_3d_figure", "get_brain_class", "plot_brain_colorbar")
 MAX_DEPTH = 2
 MAX_PRODUCERS = 3
 STATUSES = (
@@ -784,6 +787,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     config = {name: meta for name, meta in config.items() if name not in covered}
     generation["covered"] = covered
     config = compact_plugin_config(config, versioned=False)
+    for name in NO_PLOTS:
+        if name in config:
+            config[name]["plot"] = False
     # Workers load the plugin with the complete configuration
     plugin_dir = Path(tempfile.mkdtemp(prefix="mne-plugin-audit-plugin-"))
     shutil.copy(SCRIPT_PATH, plugin_dir / SCRIPT_PATH.name)
