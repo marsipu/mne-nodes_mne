@@ -641,7 +641,7 @@ class DataPool:
         return SCALED
 
     def _image_path(self) -> str:
-        path = Path("audit_image.png").resolve()
+        path = self.subjects_dir.parent / "audit_image.png"
         figure = self.get("evoked").plot(show=False)
         figure.savefig(path)
         return str(path)
